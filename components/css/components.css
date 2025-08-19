@@ -1,0 +1,37 @@
+/* Removed unused @import lines to avoid blocking render performance */
+
+/* Global reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Cloud animation keyframes */
+@keyframes animate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Cloud image container */
+.cloud-img {
+  position: absolute;
+  animation: animate calc(8s * var(--i)) linear infinite;
+  z-index: 10;
+  opacity: 0.8;
+  border: none;
+  pointer-events: none;
+  will-change: transform; /* Hint to browser for smoother animations */
+}
+
+/* Cloud image element */
+.cloud-img img {
+  display: block; /* Prevents inline gaps */
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}

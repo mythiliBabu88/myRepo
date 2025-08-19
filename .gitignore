@@ -1,3 +1,7 @@
+node_modules/
+.next/
+
+
 # Logs
 logs
 *.log
@@ -137,3 +141,25 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+=======
+node_modules/
+.next/
+out/
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+node_modules/
+next/
+out/
+>>>>>>> d046355 (Intial large files)
+node_modules/
+.next/
+out/
+*.log

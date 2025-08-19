@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Removed Google Fonts @import to prevent render-blocking */
+
+html, body {
+  @apply h-full m-0 p-0;
+}
+
+pre code {
+  display: grid;
+  counter-reset: line;
+}
+
+code > [data-line]::before {
+  counter-increment: line;
+  content: counter(line);
+  width: 1.5rem;
+  padding-right: 1rem;
+  text-align: right;
+  color: #9ca3af; 
+  display: inline-block;
+}
+
+[data-line][data-highlighted] {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.code {
+  @apply bg-gray-200 text-pink-600 px-1 py-[2px] rounded font-mono text-[0.875em];
+}
+
+@keyframes cloud {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-cloud {
+  animation: cloud calc(8s * var(--i)) linear infinite;
+}
