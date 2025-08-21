@@ -8,33 +8,39 @@ const withBundleAnalyzer = bundleAnalyzer({
 export default withBundleAnalyzer({
   reactStrictMode: true,
   productionBrowserSourceMaps: true, // Lets us map chunks to source files
-  
+
   // Performance optimizations to fix render-blocking resources
   experimental: {
-    optimizeCss: true, // Enable CSS optimization
+    optimizeCss: true,
     scrollRestoration: true,
   },
-  
-  // Optimize images
+
+  // Optimize images + allow external domains
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60,
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'cdn-images-1.medium.com',
+        port: '',
+        pathname: '/**',
+      },
+    ],
   },
-  
+
   // Optimize fonts and CSS loading
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production', // Remove console.logs in production
   },
-  
+
   // Webpack optimizations
   webpack: (config, { dev, isServer }) => {
-    // Optimize bundle splitting
     if (!dev && !isServer) {
       config.optimization.splitChunks = {
         ...config.optimization.splitChunks,
         cacheGroups: {
           ...config.optimization.splitChunks.cacheGroups,
-          // Create separate chunks for large libraries
           vendor: {
             test: /[\\/]node_modules[\\/]/,
             name: 'vendors',
@@ -42,7 +48,6 @@ export default withBundleAnalyzer({
             enforce: true,
             priority: 20,
           },
-          // Separate chunk for common components
           common: {
             minChunks: 2,
             chunks: 'all',
@@ -54,27 +59,19 @@ export default withBundleAnalyzer({
         },
       };
     }
-    
     return config;
   },
-  
+
   // Headers for better caching and performance
   async headers() {
     return [
       {
         source: '/(.*)',
         headers: [
-          {
-            key: 'X-Content-Type-Options',
-            value: 'nosniff',
-          },
-          {
-            key: 'X-Frame-Options',
-            value: 'DENY',
-          },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'DENY' },
         ],
       },
-      // Cache static assets
       {
         source: '/(.*)\\.(js|css|png|jpg|jpeg|gif|ico|svg)',
         headers: [
@@ -86,4 +83,4 @@ export default withBundleAnalyzer({
       },
     ];
   },
-}); 
+});
