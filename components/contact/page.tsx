@@ -5,16 +5,14 @@ import { contactInfo } from '@/data/footerData';
 export default function ContactSection() {
   return (
     <div className=" mx-auto px-4">
-      <section id="contact" className="  bg-[#fbfbfb] py-10 sm:py-14 md:py-20 border-t border-gray-200">
-        <div className="max-w-full mx-auto">
-          
-          
-          <div className =" mb-8">
-          <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#233142] mb-6  sm:mb-14 ml-8 sm:ml-16 md:ml-24 lg:ml-[200px] pl-2 sm:pl-4 md:pl-6">
-            Contact Me<span className="text-[#FE4066]">.</span>
-          </h3>
+     
+          <div id="contact" className="border-t bg-white">
+        <div className="container mx-auto py-12 px-4">
+          <div className="text-center mb-8">
+            <h3 className="text-3xl font-bold text-gray-800">
+              Contact Me<span className="text-red-600">.</span>
+            </h3>
           </div>
-          
 
           <div className="flex justify-center">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
@@ -89,7 +87,7 @@ export default function ContactSection() {
             </div>
           </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 }

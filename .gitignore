@@ -1,6 +1,7 @@
+# Node modules and Next.js build
 node_modules/
 .next/
-
+out/
 
 # Logs
 logs
@@ -9,8 +10,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
+pnpm-debug.log*
 
-# Diagnostic reports (https://nodejs.org/api/report.html)
+# Diagnostic reports
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 # Runtime data
@@ -29,23 +31,22 @@ coverage
 # nyc test coverage
 .nyc_output
 
-# Grunt intermediate storage (https://gruntjs.com/creating-plugins#storing-task-files)
+# Grunt intermediate storage
 .grunt
 
-# Bower dependency directory (https://bower.io/)
+# Bower dependency directory
 bower_components
 
 # node-waf configuration
 .lock-wscript
 
-# Compiled binary addons (https://nodejs.org/api/addons.html)
+# Compiled binary addons
 build/Release
 
 # Dependency directories
-node_modules/
 jspm_packages/
 
-# Snowpack dependency directory (https://snowpack.dev/)
+# Snowpack dependency directory
 web_modules/
 
 # TypeScript cache
@@ -73,14 +74,14 @@ web_modules/
 .env
 .env.*
 !.env.example
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 
-# parcel-bundler cache (https://parceljs.org/)
+# Parcel cache
 .cache
 .parcel-cache
-
-# Next.js build output
-.next
-out
 
 # Nuxt.js build / generate output
 .nuxt
@@ -88,48 +89,44 @@ dist
 
 # Gatsby files
 .cache/
-# Comment in the public line in if your project uses Gatsby and not Next.js
-# https://nextjs.org/blog/next-9-1#public-directory-support
 # public
 
-# vuepress build output
+# Vuepress build output
 .vuepress/dist
 
-# vuepress v2.x temp and cache directory
+# Vuepress v2.x temp and cache directory
 .temp
 .cache
 
 # Sveltekit cache directory
 .svelte-kit/
 
-# vitepress build output
+# Vitepress build and cache
 **/.vitepress/dist
-
-# vitepress cache directory
 **/.vitepress/cache
 
-# Docusaurus cache and generated files
+# Docusaurus
 .docusaurus
 
-# Serverless directories
+# Serverless
 .serverless/
 
 # FuseBox cache
 .fusebox/
 
-# DynamoDB Local files
+# DynamoDB Local
 .dynamodb/
 
-# Firebase cache directory
+# Firebase
 .firebase/
 
-# TernJS port file
+# TernJS
 .tern-port
 
-# Stores VSCode versions used for testing VSCode extensions
+# VSCode testing
 .vscode-test
 
-# yarn v3
+# Yarn v3
 .pnp.*
 .yarn/*
 !.yarn/patches
@@ -138,28 +135,9 @@ dist
 !.yarn/sdks
 !.yarn/versions
 
-# Vite logs files
+# Mac system file
+.DS_Store
+
+# Vite logs
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
-=======
-node_modules/
-.next/
-out/
-.DS_Store
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-*.tsbuildinfo
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-node_modules/
-next/
-out/
->>>>>>> d046355 (Intial large files)
-node_modules/
-.next/
-out/
-*.log

@@ -47,7 +47,7 @@ export default function AboutPage() {
         <div className="w-full max-w-[1140px] mx-auto h-auto px-4 sm:px-6 lg:px-0">
           <div className="flex flex-wrap justify-between px-4 sm:px-12 lg:mr-28">
             <div className="relative w-full pt-5 py-0 mr-10">
-              <h3 className="text-[#233142] font-bold capitalize leading-none text-[30px] ml-0 max-w-full h-auto lg:pl-[50px] md:pl-5 pl-3 pt-2">
+              <h3 className="text-[#233142] font-bold capitalize leading-none text-[30px] ml-0 max-w-full h-auto lg:pl-[50px] md:pl-5 pl-3 pt-2 lg:py-4">
                 About Me<span className="text-red-600">.</span>
               </h3>
             </div>
@@ -97,7 +97,7 @@ export default function AboutPage() {
                 </div>
 
                 <div className="md:col-span-2 space-y-6">
-                  <div className="w-full px-4 md:px-0 mx-auto max-w-full md:max-w-[780px]">
+                  <div className="w-full px-4 md:px-0 mx-auto max-w-full md:max-w-[780px] lg:w-full">
                     <h3
                       className="
                         italic text-[#1e4356] font-light text-[18px] sm:text-[19px] md:text-[20.5px]

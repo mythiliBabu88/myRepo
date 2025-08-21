@@ -1,7 +1,7 @@
 
 "use client";
-
 import { useEffect, useState, useMemo } from "react";
+import Image from "next/image";
 
 type Repo = {
   title: string;
@@ -26,13 +26,15 @@ type GitHubRepo = {
   stargazers_count?: number;
 };
 
-// Cache for GitHub API responses
 const cache = new Map<string, unknown>();
-const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
+const CACHE_DURATION = 5 * 60 * 1000;
 
 async function fetchWithCache(url: string): Promise<unknown> {
   const cached = cache.get(url);
-  if (cached && Date.now() - (cached as { timestamp: number }).timestamp < CACHE_DURATION) {
+  if (
+    cached &&
+    Date.now() - (cached as { timestamp: number }).timestamp < CACHE_DURATION
+  ) {
     return (cached as { data: unknown }).data;
   }
 
@@ -42,7 +44,7 @@ async function fetchWithCache(url: string): Promise<unknown> {
     cache.set(url, { data, timestamp: Date.now() });
     return data;
   } catch (error) {
-    console.error('Failed to fetch:', url, error);
+    console.error("Failed to fetch:", url, error);
     return null;
   }
 }
@@ -63,7 +65,6 @@ export default function OpenSources() {
         const data = await Promise.all(
           repoUrls.map((url) => fetchWithCache(url))
         );
-
         const formatted = data
           .filter(Boolean)
           .map((repo) => {
@@ -102,10 +103,9 @@ export default function OpenSources() {
               stars: r.stargazers_count || 0,
             };
           });
-
         setRepos(formatted);
       } catch (error) {
-        console.error('Error fetching repos:', error);
+        console.error("Error fetching repos:", error);
       } finally {
         setLoading(false);
       }
@@ -116,28 +116,29 @@ export default function OpenSources() {
 
   const memoizedRepos = useMemo(() => repos, [repos]);
 
+
+
+
+  // Loading state skeleton
   if (loading) {
     return (
-      <div className="w-full h-auto bg-[#fbfbfb] text-[#1e4356] font-light text-[15px] leading-[20px] tracking-[.02em] font-[Raleway,sans-serif] mx-auto sm:mx-auto translate-x-[10px] sm:translate-x-0 border-b border-b-[#e5e5e5]">
-        <div className="pt-6 pb-4 max-w-[1140px] w-full h-auto mx-auto sm:mx-auto">
-          <div className="w-full sm:p-4 md:p-8 flex flex-wrap justify-between -mx-[15px]">
-            <div className="mt-8 w-full px-4 sm:px-6 md:px-7 lg:px-8">
-              <div className="w-full max-w-[1044px] h-auto">
-                <div className="w-full max-w-[1014px] h-auto">
-                  <h3 className="text-[30px] leading-[46px] text-[#233142] mb-8 capitalize font-bold font-[Spartan,sans-serif] -mt-4">
-                    Open Sources<span className="text-[#FE4066]">.</span>
-                  </h3>
+      <div className="w-full bg-[#fbfbfb] text-[#1e4356] border-b border-b-[#e5e5e5]">
+        <div className="pt-6 pb-4 max-w-[1140px] mx-auto">
+          <div className="px-4 sm:px-6 md:px-8">
+            <h3 className="text-[30px] leading-[46px] text-[#233142] mb-8 capitalize font-bold font-[Spartan,sans-serif]">
+              Open Sources<span className="text-[#FE4066]">.</span>
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {[1, 2, 3].map((i) => (
+                <div
+                  key={i}
+                  className="border border-gray-200 p-5 rounded-[10px] bg-white shadow-sm h-40 animate-pulse"
+                >
+                  <div className="h-8 bg-gray-200 rounded mb-3"></div>
+                  <div className="h-4 bg-gray-200 rounded mb-2"></div>
+                  <div className="h-4 bg-gray-200 rounded w-3/4"></div>
                 </div>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-x-18 gap-6 sm:gap-6 md:gap-16 lg:gap-4 place-items-center">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="border border-gray-200 p-3 sm:p-5 md:p-5 py-2 rounded-[10px] bg-white shadow-sm w-full max-w-[350px] sm:max-w-[380px] md:max-w-[370px] lg:max-w-[492px] h-40 animate-pulse">
-                    <div className="h-8 bg-gray-200 rounded mb-3"></div>
-                    <div className="h-4 bg-gray-200 rounded mb-2"></div>
-                    <div className="h-4 bg-gray-200 rounded w-3/4"></div>
-                  </div>
-                ))}
-              </div>
+              ))}
             </div>
           </div>
         </div>
@@ -146,116 +147,104 @@ export default function OpenSources() {
   }
 
   return (
-    <div
-      id="opensource"
-      className="w-full h-auto bg-[#fbfbfb] text-[#1e4356] font-light text-[15px] leading-[20px] tracking-[.02em] font-[Raleway,sans-serif] mx-auto sm:mx-auto translate-x-[10px] sm:translate-x-0 border-b border-b-[#e5e5e5]"
-    >
-      <div className="pt-6 pb-4 max-w-[1140px] w-full h-auto mx-auto sm:mx-auto">
-        <div className="w-full sm:p-4 md:p-8 flex flex-wrap justify-between -mx-[15px]">
-          <div className="mt-8 w-full px-4 sm:px-6 md:px-7 lg:px-8">
-            <div className="w-full max-w-[1044px] h-auto">
-              <div className="w-full max-w-[1014px] h-auto">
-                <h3 className="text-[30px] leading-[46px] text-[#233142] mb-8 capitalize font-bold font-[Spartan,sans-serif] -mt-4">
-                  Open Sources<span className="text-[#FE4066]">.</span>
-                </h3>
-              </div>
-            </div>
+    <div id="opensource" className="w-full bg-[#fbfbfb] text-[#1e4356] border-b border-b-[#e5e5e5]">
+      <div className="pt-6 pb-4 max-w-[1140px] mx-auto">
+        <div className="px-4 sm:px-6 md:px-8">
+          <h3 className="text-[30px] leading-[46px] text-[#233142] mb-8 capitalize font-bold font-[Spartan,sans-serif]">
+            Open Sources<span className="text-[#FE4066]">.</span>
+          </h3>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-x-18 gap-6 sm:gap-6 md:gap-16 lg:gap-4 place-items-center">
-              {memoizedRepos.map((item, index) => (
-                <div
-                  key={item.title}
-                  className={`border border-gray-200 p-3 sm:p-5 md:p-5 py-2 rounded-[10px] bg-white text-gray-700 cursor-pointer shadow-sm w-full max-w-[350px] sm:max-w-[380px] md:max-w-[370px] lg:max-w-[492px] ${
-                    index === 1 ? "ml-3 sm:ml-6 md:ml-4 lg:ml-3" : ""
-                  } ${index === 2 ? "lg:h-[174.5px]" : "lg:h-[164.5px]"} lg:w-[492px] h-full mx-auto`}
-                >
-                  <div className="flex justify-between items-start mb-3 sm:mb-4 md:mb-3">
-                    <a href={item.href} target="_blank" rel="noreferrer">
-                      <img
-                        src={item.imageSrc}
-                        alt={item.title}
-                        className="h-[35px] sm:h-[35px] md:h-[36px] lg:h-[50px] object-contain"
-                        loading="lazy"
-                      />
-                    </a>
-                    <a href={item.badgeSrc} target="_blank" rel="noreferrer">
-                      <img
-                        src={item.badgeSrc}
-                        alt={item.badgeAlt}
-                        className="h-[12px] sm:h-[13px] md:h-[14px] lg:h-[15px]"
-                        loading="lazy"
-                      />
-                    </a>
-                  </div>
-
-                  <div className="h-[1px] bg-gray-200 mb-2 sm:mb-3 md:mb-2"></div>
-
-                  <p className="text-[15px] sm:text-sm md:text-[15px] mb-2 sm:mb-3 md:mb-2 w-full font-light tracking-tightest text-[#586069] max-w-[458px] h-auto leading-[20px]">
-                    {item.desc}
-                  </p>
-
-                  <div
-                    className={`flex justify-end space-x-2 sm:space-x-4 md:space-x-3 text-[12.75px] sm:text-[10px] md:text-[12.75px] text-gray-600 ${
-                      index === 0 ? "-mt-3" : index == 1 ? "-mt-3": index == 2 ? "-mt-4":""
-                    }`}
-                  >
-                    <span className="flex items-center gap-1">
-                      <div
-                        className="w-2 h-2 rounded-full"
-                        style={{ backgroundColor: item.langColor }}
-                      ></div>
-                      <span className="hidden sm:inline md:inline">
-                        {item.lang}
-                      </span>
-                      <span className="sm:hidden md:hidden">
-                        {item.shortLang}
-                      </span>
-                    </span>
-
-                    <span className="flex items-center gap-1 text-gray-500 tabular-nums text-sm">
-                      <svg
-                        aria-hidden="true"
-                        height="16.8"
-                        width="12"
-                        fill="currentColor"
-                        viewBox="0 0 10 16"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M8 1a1.993 1.993 0 0 0-1 3.72V6L5 8 3 6V4.72A1.993 1.993 0 0 0 2 1a1.993 1.993 0 0 0-1 3.72V6.5l3 3v1.78A1.993 1.993 0 0 0 5 15a1.993 1.993 0 0 0 1-3.72V9.5l3-3V4.72A1.993 1.993 0 0 0 8 1z"
-                        />
-                      </svg>
-                      <p className="m-0">{item.forks}</p>
-                    </span>
-
-                    <span className="flex items-center gap-1 tabular-nums">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="14"
-                        height="20"
-                        viewBox="0 0 14 14"
-                        fill="currentColor"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M14 6l-4.9-.64L7 1 4.9 5.36 0 6l3.6 3.26L2.67 14 7 11.67 11.33 14l-.93-4.74L14 6z"
-                        />
-                      </svg>
-                      {item.stars}
-                    </span>
-                  </div>
+          {/* Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+            {memoizedRepos.map((item) => (
+              <div
+                key={item.title}
+                className={`border border-gray-200 p-5 rounded-[10px] bg-white shadow-sm min-h-[160px] flex flex-col relative`}
+              >
+                <div className="flex justify-between items-start mb-4">
+                  <a href={item.href} target="_blank" rel="noreferrer">
+                    <Image
+                      src={item.imageSrc}
+                      alt={item.title}
+                      width={50}
+                      height={50}
+                      className="object-contain h-[35px] sm:h-[40px] lg:h-[50px] w-auto"
+                    />
+                  </a>
+                  <a href={item.badgeSrc} target="_blank" rel="noreferrer">
+                    <Image
+                      src={item.badgeSrc}
+                      alt={item.badgeAlt}
+                      width={60}
+                      height={15}
+                      className="h-[12px] sm:h-[13px] lg:h-[15px] w-auto"
+                    />
+                  </a>
                 </div>
-              ))}
-              <div className="w-full flex justify-end mt-[-80px] sm:mt-[-150px] md:mt-[-200px] lg:mt-[-150px] ml-4 sm:ml-6 md:ml-8 lg:ml-2">
-                <a
-                  href="https://github.com/navarasu"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="uppercase font-bold text-[#777777] text-[14.25px] font-[Raleway,sans-serif]"
-                >
-                  View more
-                </a>
+
+                <div className="h-[1px] bg-gray-200 mb-3"></div>
+
+                <p className="text-[14px] sm:text-[15px] mb-4 text-[#586069] leading-[20px]">
+                  {item.desc}
+                </p>
+
+                <div className="flex justify-end space-x-3 text-[12px] sm:text-[13px] text-gray-600 mt-auto">
+                  <span className="flex items-center gap-1">
+                    <div
+                      className="w-2 h-2 rounded-full"
+                      style={{ backgroundColor: item.langColor }}
+                    ></div>
+                    <span className="hidden sm:inline">{item.lang}</span>
+                    <span className="sm:hidden">{item.shortLang}</span>
+                  </span>
+
+
+
+                  <span className="flex items-center gap-1 text-gray-500">
+                    <svg
+                      aria-hidden="true"
+                      height="14"
+                      width="10"
+                      fill="currentColor"
+                      viewBox="0 0 10 16"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M8 1a1.993 1.993 0 0 0-1 3.72V6L5 8 3 6V4.72A1.993 1.993 0 0 0 2 1a1.993 1.993 0 0 0-1 3.72V6.5l3 3v1.78A1.993 1.993 0 0 0 5 15a1.993 1.993 0 0 0 1-3.72V9.5l3-3V4.72A1.993 1.993 0 0 0 8 1z"
+                      />
+                    </svg>
+                    <span>{item.forks}</span>
+                  </span>
+
+                  <span className="flex items-center gap-1">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="12"
+                      height="12"
+                      viewBox="0 0 14 14"
+                      fill="currentColor"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M14 6l-4.9-.64L7 1 4.9 5.36 0 6l3.6 3.26L2.67 14 7 11.67 11.33 14l-.93-4.74L14 6z"
+                      />
+                    </svg>
+                    <span>{item.stars}</span>
+                  </span>
+                </div>
               </div>
+            ))}
+
+            {/* View More Link - Outside the Cards */}
+            <div className="w-full flex justify-end mt-8">
+              <a
+                href="https://github.com/navarasu"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="uppercase font-bold text-[#777777] text-[14px] font-[Raleway,sans-serif] hover:text-[#FE4066] transition-colors duration-200"
+              >
+                View More
+              </a>
             </div>
           </div>
         </div>
@@ -263,4 +252,3 @@ export default function OpenSources() {
     </div>
   );
 }
- 
