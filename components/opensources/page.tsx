@@ -1,4 +1,3 @@
-
 "use client";
 import { useEffect, useState, useMemo } from "react";
 import Image from "next/image";
@@ -116,9 +115,6 @@ export default function OpenSources() {
 
   const memoizedRepos = useMemo(() => repos, [repos]);
 
-
-
-
   // Loading state skeleton
   if (loading) {
     return (
@@ -177,6 +173,7 @@ export default function OpenSources() {
                       alt={item.badgeAlt}
                       width={60}
                       height={15}
+                      unoptimized
                       className="h-[12px] sm:h-[13px] lg:h-[15px] w-auto"
                     />
                   </a>
@@ -197,8 +194,6 @@ export default function OpenSources() {
                     <span className="hidden sm:inline">{item.lang}</span>
                     <span className="sm:hidden">{item.shortLang}</span>
                   </span>
-
-
 
                   <span className="flex items-center gap-1 text-gray-500">
                     <svg

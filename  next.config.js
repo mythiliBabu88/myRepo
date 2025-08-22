@@ -2,39 +2,36 @@
 import bundleAnalyzer from '@next/bundle-analyzer';
 
 const withBundleAnalyzer = bundleAnalyzer({
-  enabled: process.env.ANALYZE === 'true', // Only run when ANALYZE=true
+  enabled: process.env.ANALYZE === 'true', // Only run analyzer when needed
 });
 
 export default withBundleAnalyzer({
   reactStrictMode: true,
-  productionBrowserSourceMaps: true, // Lets us map chunks to source files
+  productionBrowserSourceMaps: true, // Enable source maps in production
 
-  // Performance optimizations to fix render-blocking resources
   experimental: {
-    optimizeCss: true,
+    optimizeCss: true, // CSS optimization
     scrollRestoration: true,
   },
 
-  // Optimize images + allow external domains
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60,
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'cdn-images-1.medium.com',
+        hostname: 'img.shields.io',
         port: '',
-        pathname: '/**',
+        pathname: '/badge/**',
       },
+      // தேவையான வேறு domains இருந்தால் இங்கே கூட சேர்க்கலாம்
     ],
   },
 
-  // Optimize fonts and CSS loading
   compiler: {
-    removeConsole: process.env.NODE_ENV === 'production', // Remove console.logs in production
+    removeConsole: process.env.NODE_ENV === 'production',
   },
 
-  // Webpack optimizations
   webpack: (config, { dev, isServer }) => {
     if (!dev && !isServer) {
       config.optimization.splitChunks = {
@@ -59,10 +56,10 @@ export default withBundleAnalyzer({
         },
       };
     }
+
     return config;
   },
 
-  // Headers for better caching and performance
   async headers() {
     return [
       {

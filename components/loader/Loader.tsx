@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import './loader.css';
 
 const loaderImages = [
@@ -78,12 +79,15 @@ export default function Loader({ onComplete }: { onComplete: () => void }) {
       <div className="w-[80px] h-[80px] overflow-hidden relative">
         <div className="flex animate-train">
           {loaderImages.map((src, index) => (
-            <img
+            <Image
               key={index}
               src={src}
               alt={`Loader ${index}`}
-              className="w-[80px] h-[80px] object-contain"
+              width={80}
+              height={80}
               loading="eager"
+              className="object-contain"
+              unoptimized
             />
           ))}
         </div>

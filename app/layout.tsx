@@ -13,10 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-
-}: {
 }: { 
-
   children: React.ReactNode;
 }) {
   return (
@@ -87,12 +84,7 @@ export default function RootLayout({
           }}
         />
       </head>
-
       <body className="font-inter">
-
-      {/* 🔹 Added suppressHydrationWarning here */}
-      <body className="font-inter" suppressHydrationWarning>
-
         <main>{children}</main>
       </body>
     </html>

@@ -2,23 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+/* 🗑️ Removed Google Fonts and FontAwesome @import to avoid render-blocking */
 
-/* Removed Google Fonts @import to prevent render-blocking */
-
-@import "@fortawesome/fontawesome-free/css/all.min.css";
-
-
-
+/* Apply base styles */
 html, body {
   @apply h-full m-0 p-0;
 }
 
+/* Code block line numbering */
 pre code {
   display: grid;
   counter-reset: line;
 }
 
- [data-line]::before {
+code > [data-line]::before {
   counter-increment: line;
   content: counter(line);
   width: 1.5rem;
@@ -28,32 +25,22 @@ pre code {
   display: inline-block;
 }
 
+/* Highlighted code lines */
 [data-line][data-highlighted] {
   background-color: rgba(0, 0, 0, 0.05);
 }
 
+/* Inline code style */
 .code {
   @apply bg-gray-200 text-pink-600 px-1 py-[2px] rounded font-mono text-[0.875em];
 }
 
-
-@keyframes cloud {
-
-/* Cloud Animation CSS */
+/* Cloud animation */
 @keyframes cloudMove {
-
   0% {
     transform: translateX(-100%);
   }
   100% {
-
-    transform: translateX(100%);
-  }
-}
-
-.animate-cloud {
-  animation: cloud calc(8s * var(--i)) linear infinite;
-
     transform: translateX(100vw);
   }
 }

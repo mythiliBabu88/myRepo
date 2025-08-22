@@ -11,7 +11,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: PaginationProps) 
   if (totalPages <= 1) return null;
 
   return (
-    <div className="flex  justify-end space-x-2 py-4">
+    <div className="flex justify-end space-x-2 py-2">
       {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
         <button
           key={num}

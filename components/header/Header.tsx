@@ -60,7 +60,7 @@ export default function Home() {
     <>
       <section id="header" className="relative w-full h-screen overflow-hidden">
         <Clouds />
-        <picture className="absolute inset-0 z-0">  
+        <picture className="absolute inset-0 z-0">
           <source
             media="(min-width: 1064px)"
             srcSet="/navarasu/img/navarasu_desktop.avif"
@@ -77,7 +77,7 @@ export default function Home() {
             className="w-full h-full object-cover object-[0.01%]"
             loading="eager"
             priority
-            unoptimized/>
+          />
         </picture>
 
         <div className="absolute inset-0 bg-[rgba(41,37,37,0.37)] z-10" />
@@ -114,6 +114,7 @@ export default function Home() {
             <i className="fa fa-bars bg-gray text-center" />
           </div>
         </button>
+
 
         {/* Mobile menu */}
         <header

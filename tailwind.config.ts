@@ -9,16 +9,10 @@ module.exports = {
     "./content/**/*.{md,mdx}",
   ],
   safelist: [
-    'animate-cloud',
-    
     {
       pattern: /token/,
-    
-
     },
   ],
-
-  
   theme: {
     extend: {
          keyframes: {
